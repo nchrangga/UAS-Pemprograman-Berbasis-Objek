@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox prefWidth="880" prefHeight="580" spacing="14" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.UserLoginCrudController">
+    <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+
+    <VBox spacing="12" styleClass="card-panel">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="2">
+                <Label text="CRUD Tabel Login Utama (users_login)" styleClass="section-title"/>
+                <Label text="Tambah, ubah, atau hapus akun mekanik dengan email &amp; password berbeda untuk masuk sistem" styleClass="section-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="totalBadge" text="Total: 0 Akun" styleClass="status-pill"/>
+        </HBox>
+
+        <GridPane hgap="14" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Nama Lengkap Mekanik" styleClass="field-label"/>
+                <TextField fx:id="namaField" promptText="Nama lengkap" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Spesialisasi / Jabatan" styleClass="field-label"/>
+                <TextField fx:id="spesialisasiField" promptText="Mesin / Kelistrikan / Admin" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Email / Username Login" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="mekanik@bengkel.com" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <Label text="Password Login" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Password bebas" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Tambah Akun" onAction="#handleCreate" styleClass="button-primary"/>
+            <Button text="Update Akun" onAction="#handleUpdate" styleClass="button-warning"/>
+            <Button text="Hapus Akun" onAction="#handleDelete" styleClass="button-danger"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reset Form" onAction="#clearForm" styleClass="button-secondary"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID User" prefWidth="80"/>
+            <TableColumn fx:id="colNama" text="Nama Lengkap" prefWidth="190"/>
+            <TableColumn fx:id="colSpesialisasi" text="Spesialisasi" prefWidth="170"/>
+            <TableColumn fx:id="colEmail" text="Email / Username Login" prefWidth="240"/>
+            <TableColumn fx:id="colStatus" text="Status Akun" prefWidth="140"/>
+        </columns>
+    </TableView>
+</VBox>

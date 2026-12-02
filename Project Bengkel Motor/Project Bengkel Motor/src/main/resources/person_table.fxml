@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="14" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.PersonTableController">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+    <VBox spacing="14" styleClass="card-panel">
+        <VBox spacing="2">
+            <Label text="Manajemen Data Customer &amp; Mekanik" styleClass="section-title"/>
+            <Label text="Pengelolaan data pengguna berbasis Joined Table Inheritance (Person)" styleClass="section-subtitle"/>
+        </VBox>
+
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="ID Person" styleClass="field-label"/>
+                <TextField fx:id="idField" promptText="P-003" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Peran Pengguna" styleClass="field-label"/>
+                <ComboBox fx:id="peranComboBox" onAction="#handlePeranSelection" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Nama Lengkap" styleClass="field-label"/>
+                <TextField fx:id="namaField" promptText="Nama lengkap" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <Label text="Nomor HP" styleClass="field-label"/>
+                <TextField fx:id="noHpField" promptText="0812..." maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="4">
+                <Label text="Alamat Lengkap" styleClass="field-label"/>
+                <TextField fx:id="alamatField" promptText="Alamat domisili" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+
+        <VBox fx:id="dynamicFormContainer" spacing="10" style="-fx-background-color: #faf8ff; -fx-padding: 12; -fx-background-radius: 8; -fx-border-color: #ede9fe; -fx-border-radius: 8;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Simpan Data" onAction="#handleSubmit" styleClass="button-primary"/>
+            <Button text="Update Data" onAction="#handleUpdate" styleClass="button-warning"/>
+            <Button text="Hapus Data" onAction="#handleDelete" styleClass="button-danger"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reset Form" onAction="#clearForm" styleClass="button-secondary"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="personTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="colNama" text="Nama" prefWidth="160"/>
+            <TableColumn fx:id="colPeran" text="Peran" prefWidth="95"/>
+            <TableColumn fx:id="colNoHp" text="No HP" prefWidth="125"/>
+            <TableColumn fx:id="colAlamat" text="Alamat" prefWidth="200"/>
+            <TableColumn fx:id="colDetail" text="Info Spesifik" prefWidth="230"/>
+        </columns>
+    </TableView>
+</VBox>

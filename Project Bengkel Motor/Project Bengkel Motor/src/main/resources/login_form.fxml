@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane stylesheets="@css/style.css" style="-fx-background-color: linear-gradient(to bottom right, #0f0722, #1e0b44, #2e1065);" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.LoginController">
+    <VBox alignment="CENTER" spacing="14" style="-fx-background-color: #ffffff; -fx-background-radius: 18; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.35), 24, 0, 0, 8);" maxWidth="410" maxHeight="415">
+        <padding><Insets top="30" right="34" bottom="26" left="34"/></padding>
+
+        <Label text="BENGKEL JAYA ABADI" style="-fx-background-color: #f3e8ff; -fx-text-fill: #7c3aed; -fx-font-weight: bold; -fx-font-size: 11px; -fx-padding: 4 12; -fx-background-radius: 20;"/>
+        <VBox alignment="CENTER" spacing="4">
+            <Label text="Portal Login Mekanik" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+            <Label text="Masuk untuk mengelola servis &amp; transaksi PKB" style="-fx-font-size: 12.5px; -fx-text-fill: #64748b;"/>
+        </VBox>
+
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="75"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Username:" style="-fx-text-fill: #334155; -fx-font-size: 13px;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="usernameField" promptText="Masukkan username / email" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Password:" style="-fx-text-fill: #334155; -fx-font-size: 13px;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="passwordField" promptText="Masukkan password" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Button text="Masuk Sistem" onAction="#handleLogin" styleClass="button-primary" maxWidth="Infinity"/>
+
+        <Hyperlink text="Kelola Akun Login (CRUD)" onAction="#handleOpenLoginCrud" style="-fx-text-fill: #7c3aed; -fx-font-size: 12px; -fx-underline: false;"/>
+
+        <Label fx:id="errorLabel" style="-fx-text-fill: #dc2626; -fx-font-size: 12px;" wrapText="true"/>
+    </VBox>
+</StackPane>

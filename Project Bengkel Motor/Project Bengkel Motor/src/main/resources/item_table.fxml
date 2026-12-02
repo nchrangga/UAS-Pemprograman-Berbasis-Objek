@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="14" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.ItemTableController">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+    <VBox spacing="14" styleClass="card-panel">
+        <VBox spacing="2">
+            <Label text="Manajemen Data Suku Cadang (Part) &amp; Layanan (Jasa)" styleClass="section-title"/>
+            <Label text="Pengelolaan katalog harga suku cadang, stok gudang, dan tarif jasa bengkel" styleClass="section-subtitle"/>
+        </VBox>
+
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Kode Item" styleClass="field-label"/>
+                <TextField fx:id="kodeField" promptText="PRT-03 / JSA-03" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Jenis Item" styleClass="field-label"/>
+                <ComboBox fx:id="jenisComboBox" onAction="#handleJenisSelection" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Nama Item" styleClass="field-label"/>
+                <TextField fx:id="namaField" promptText="Oli Mesin / Servis CVT" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <Label text="Harga (Rp)" styleClass="field-label"/>
+                <TextField fx:id="hargaField" promptText="65000" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+
+        <VBox fx:id="dynamicFormContainer" spacing="10" style="-fx-background-color: #faf8ff; -fx-padding: 12; -fx-background-radius: 8; -fx-border-color: #ede9fe; -fx-border-radius: 8;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Simpan Item" onAction="#handleSubmit" styleClass="button-primary"/>
+            <Button text="Update Item" onAction="#handleUpdate" styleClass="button-warning"/>
+            <Button text="Hapus Item" onAction="#handleDelete" styleClass="button-danger"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reset Form" onAction="#clearForm" styleClass="button-secondary"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="itemTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colKode" text="Kode" prefWidth="100"/>
+            <TableColumn fx:id="colNama" text="Nama Item" prefWidth="220"/>
+            <TableColumn fx:id="colJenis" text="Jenis" prefWidth="90"/>
+            <TableColumn fx:id="colHarga" text="Harga (Rp)" prefWidth="130"/>
+            <TableColumn fx:id="colInfo" text="Detail Spesifik" prefWidth="250"/>
+        </columns>
+    </TableView>
+</VBox>

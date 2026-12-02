@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="14" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.KendaraanTableController">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+    <VBox spacing="14" styleClass="card-panel">
+        <VBox spacing="2">
+            <Label text="Manajemen Data Kendaraan (Motor)" styleClass="section-title"/>
+            <Label text="Registrasi identitas unit motor, kilometer terakhir, dan klasifikasi tipe" styleClass="section-subtitle"/>
+        </VBox>
+
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.4"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="No. Polisi" styleClass="field-label"/>
+                <TextField fx:id="noPolisiField" promptText="B 1234 XYZ" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Merk Motor" styleClass="field-label"/>
+                <TextField fx:id="merkField" promptText="Honda / Yamaha" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Tipe / Model" styleClass="field-label"/>
+                <TextField fx:id="tipeField" promptText="Vario 160 / NMAX" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <Label text="Tahun Pembuatan" styleClass="field-label"/>
+                <TextField fx:id="tahunField" promptText="2023" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <Label text="Warna" styleClass="field-label"/>
+                <TextField fx:id="warnaField" promptText="Hitam Doff" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="2">
+                <Label text="Odometer (KM)" styleClass="field-label"/>
+                <TextField fx:id="kmField" promptText="15000" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                <Label text="No. Rangka" styleClass="field-label"/>
+                <TextField fx:id="noRangkaField" promptText="MH1..." maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                <Label text="No. Mesin" styleClass="field-label"/>
+                <TextField fx:id="noMesinField" promptText="JM1..." maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="2">
+                <Label text="Jenis Motor" styleClass="field-label"/>
+                <ComboBox fx:id="jenisMotorComboBox" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Simpan Motor" onAction="#handleSubmit" styleClass="button-primary"/>
+            <Button text="Update Motor" onAction="#handleUpdate" styleClass="button-warning"/>
+            <Button text="Hapus Motor" onAction="#handleDelete" styleClass="button-danger"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reset Form" onAction="#clearForm" styleClass="button-secondary"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="kendaraanTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNoPolisi" text="No Polisi" prefWidth="120"/>
+            <TableColumn fx:id="colMerk" text="Merk" prefWidth="110"/>
+            <TableColumn fx:id="colTipe" text="Tipe" prefWidth="140"/>
+            <TableColumn fx:id="colTahun" text="Tahun" prefWidth="80"/>
+            <TableColumn fx:id="colWarna" text="Warna" prefWidth="100"/>
+            <TableColumn fx:id="colKm" text="KM" prefWidth="100"/>
+            <TableColumn fx:id="colJenisMotor" text="Jenis Motor" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

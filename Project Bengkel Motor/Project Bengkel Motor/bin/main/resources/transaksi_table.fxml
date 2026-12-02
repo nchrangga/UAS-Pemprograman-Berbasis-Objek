@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="14" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.TransaksiTableController">
+    <padding><Insets top="16" right="20" bottom="18" left="20"/></padding>
+    <VBox spacing="14" styleClass="card-panel" VBox.vgrow="NEVER" minHeight="-Infinity">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Label text="Form Input &amp; Rincian PKB" styleClass="section-title"/>
+                <Label text="Pilih unit motor, customer, mekanik, dan item servis melalui dropdown" styleClass="section-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Refresh Data Master" onAction="#loadMasterComboBoxes" styleClass="button-secondary"/>
+        </HBox>
+
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="No. PKB" styleClass="field-label"/>
+                <TextField fx:id="noPkbField" promptText="PKB-2026-007" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="KM Saat Ini" styleClass="field-label"/>
+                <TextField fx:id="kmSaatIniField" promptText="15500" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Garansi Servis" styleClass="field-label"/>
+                <TextField fx:id="garansiField" promptText="14 Hari / 500 KM" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <Label text="Saran Perbaikan" styleClass="field-label"/>
+                <TextField fx:id="saranField" promptText="Cek kampas rem servis berikutnya" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <Label text="Kendaraan (Motor)" styleClass="field-label"/>
+                <ComboBox fx:id="kendaraanComboBox" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <Label text="Customer" styleClass="field-label"/>
+                <ComboBox fx:id="customerComboBox" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="2" GridPane.columnSpan="2">
+                <Label text="Mekanik Penanggung Jawab" styleClass="field-label"/>
+                <ComboBox fx:id="mekanikComboBox" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="4">
+                <Label text="Pilih Suku Cadang (Part) &amp; Layanan (Jasa) — Klik dropdown untuk memilih &amp; scroll daftar item" styleClass="field-label"/>
+                <ComboBox fx:id="itemComboBox" visibleRowCount="7" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+
+        <HBox styleClass="summary-banner" alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label fx:id="liveTotalLabel" text="0 Item Dipilih  •  Estimasi Total: Rp 0" styleClass="summary-banner-text"/>
+                <Label fx:id="selectedItemsSummaryLabel" text="Klik dropdown di atas untuk mencentang satu atau beberapa item servis" styleClass="section-subtitle" wrapText="true"/>
+            </VBox>
+            <Label text="Klik baris tabel di bawah untuk edit atau cetak ulang nota" styleClass="section-subtitle"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Simpan PKB" onAction="#handleSubmit" styleClass="button-primary"/>
+            <Button text="Update PKB" onAction="#handleUpdate" styleClass="button-warning"/>
+            <Button text="Hapus PKB" onAction="#handleDelete" styleClass="button-danger"/>
+            <Button text="Cetak Struk" onAction="#struk" styleClass="button-success"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reset Form" onAction="#clearForm" styleClass="button-secondary"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="transaksiTable" VBox.vgrow="ALWAYS" minHeight="240">
+        <columns>
+            <TableColumn fx:id="colNoPkb" text="No PKB" prefWidth="120"/>
+            <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="130"/>
+            <TableColumn fx:id="colKendaraan" text="No Polisi" prefWidth="105"/>
+            <TableColumn fx:id="colCustomer" text="Customer" prefWidth="135"/>
+            <TableColumn fx:id="colMekanik" text="Mekanik" prefWidth="130"/>
+            <TableColumn fx:id="colItems" text="Item Part &amp; Jasa" prefWidth="220"/>
+            <TableColumn fx:id="colTotal" text="Grand Total" prefWidth="125"/>
+        </columns>
+    </TableView>
+</VBox>

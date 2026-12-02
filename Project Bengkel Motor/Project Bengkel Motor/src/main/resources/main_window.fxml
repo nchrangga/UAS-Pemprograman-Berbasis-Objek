@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox prefHeight="760.0" prefWidth="1220.0" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.DashboardController">
+    <VBox spacing="14" prefWidth="255" minWidth="255" styleClass="sidebar">
+        <VBox spacing="4">
+            <Label text="WORKSHOP SYSTEM" styleClass="sidebar-badge"/>
+            <Label text="BENGKEL JAYA ABADI" styleClass="sidebar-title"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="sidebar-user-card">
+            <Region styleClass="icon-user"/>
+            <Label fx:id="loggedUser" text="Mekanik" styleClass="sidebar-user" wrapText="true"/>
+        </HBox>
+
+        <Separator opacity="0.15"/>
+
+        <VBox spacing="6">
+            <Label text="MENU OPERASIONAL" styleClass="nav-section-label"/>
+            <Button fx:id="btnTransaksi" text="Transaksi (PKB)" onAction="#showTransaksiView" styleClass="nav-button-active" maxWidth="Infinity">
+                <graphic><Region styleClass="nav-icon, icon-transaksi"/></graphic>
+            </Button>
+            <Button fx:id="btnPerson" text="Customer &amp; Mekanik" onAction="#showPersonView" styleClass="nav-button" maxWidth="Infinity">
+                <graphic><Region styleClass="nav-icon, icon-person"/></graphic>
+            </Button>
+            <Button fx:id="btnKendaraan" text="Kendaraan (Motor)" onAction="#showKendaraanView" styleClass="nav-button" maxWidth="Infinity">
+                <graphic><Region styleClass="nav-icon, icon-motor"/></graphic>
+            </Button>
+            <Button fx:id="btnItem" text="Item (Part &amp; Jasa)" onAction="#showItemView" styleClass="nav-button" maxWidth="Infinity">
+                <graphic><Region styleClass="nav-icon, icon-item"/></graphic>
+            </Button>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Button text="Keluar / Logout" onAction="#handleLogout" styleClass="logout-button" maxWidth="Infinity">
+            <graphic><Region styleClass="icon-logout"/></graphic>
+        </Button>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS">
+        <HBox styleClass="top-header" alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2">
+                <Label fx:id="headerTitleLabel" text="Transaksi Perintah Kerja Bengkel (PKB)" styleClass="page-title"/>
+                <Label fx:id="headerSubtitleLabel" text="Dashboard  /  Operasional Servis &amp; Nota Digital" styleClass="page-breadcrumb"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="●  PostgreSQL Online" styleClass="status-pill"/>
+        </HBox>
+
+        <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS"/>
+    </VBox>
+</HBox>
